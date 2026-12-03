@@ -1,5 +1,20 @@
 [
   {
+    "issue": "09",
+    "slug": "business-agent-evaluation-methodology",
+    "title": "垂直业务 Agent 深度测评方法论：当系统里有 60+ 专家智能体，如何用分层架构管住质量？",
+    "subtitle": "从五大业务原型、硬红线一票否决、VCR 冻结回放网关到模拟用户多轮沙盒——一套真正跑得动的企业级业务 Agent 质量工程体系。",
+    "date": "2026-12-03",
+    "readTime": "16 min read",
+    "words": 5300,
+    "category": "AI Product",
+    "tags": ["Business Agents", "Agent Evals", "VCR Replay", "User Simulator", "Redline Guard"],
+    "featured": true,
+    "relatedLab": "compute",
+    "excerpt": "单 Skill 测评只是测试“手术刀锋不锋利”，而 60+ 垂直业务专家 Agent 矩阵考核的是一整台高风险外科手术。本文按路由、核算、风控、广告策略与多模态交付五大原型，拆解六维测评框架、4 幅矢量架构图、VCR 回放沙盒与四大实战 YAML 用例模板。",
+    "thesis": "垂直业务 Agent 的真正护城河不在模型多新，而在于把昂贵的行业隐性口径、共享影响面与零容忍红线，沉淀为可冻结回放的自动化 Eval 资产库。"
+  },
+  {
     "issue": "08",
     "slug": "agent-skill-evaluation-playbook",
     "title": "Agent Skill 测评全指南：从触发精准率、Skill Lift 到盲评基准的工程闭环",
@@ -9,7 +24,7 @@
     "words": 5100,
     "category": "AI Product",
     "tags": ["Agent Skills", "Trigger Evals", "SkillsBench", "Skill Lift", "Pass^k"],
-    "featured": true,
+    "featured": false,
     "relatedLab": "sampling",
     "excerpt": "写了 SKILL.md 不等于能力变强：漏触发、误触发与“负迁移”正在成为 Agent 落地的隐形杀手。本文系统拆解行业主流 Skill 测评方法，并以 90+ 业务 Skill 共存仓库中的电商商详查询 Skill 为实战案例，给出五维测评体系、4 幅矢量图与完整 Eval Harness 模板。",
     "thesis": "评价一个 Agent Skill 的唯一硬标准不是文案看起来多专业，而是它在配对对照实验中能否带来显著、稳定、且超过上下文开销的净增益（Skill Lift）；如果删掉它后 Agent 没有变差，就该立刻删掉它。"
