@@ -1,5 +1,20 @@
 [
   {
+    "issue": "10",
+    "slug": "long-form-novel-agent-architecture",
+    "title": "百万字长篇小说创作 Agent 架构设计：世界圣经状态机、有界精修循环与反 AI 味评测",
+    "subtitle": "附 6 幅矢量架构图、完整 SQLite 世界圣经 DDL、4 份核心可执行 Python 模块、4 套生产 Prompt 与 30 万字成本账本。",
+    "date": "2026-12-03",
+    "readTime": "22 min read",
+    "words": 8600,
+    "category": "Agent Systems",
+    "tags": ["Novel Agent", "Graph Workflow", "Story Bible", "Bounded Loop", "Anti-Slop Evals"],
+    "featured": true,
+    "relatedLab": "sampling",
+    "excerpt": "为什么 99% 的 AI 小说 Agent 在第 15 章写崩？本文给出一套可直接按图施工的工程蓝图：SQLite 世界圣经建表 DDL、8K Token 并发装填器、防诈尸/反 AI 味 Python 代码门禁、独立毒舌审稿循环、章节级联回滚时光机与百章算力账本。",
+    "thesis": "写长篇小说成败的 70% 不在于把几十万字硬塞上下文，而在于用确定性 SQL 锁死角色生死/时间线/伏笔，再用极简高信噪比上下文包驱动模型专注叙事与文笔。"
+  },
+  {
     "issue": "09",
     "slug": "business-agent-evaluation-methodology",
     "title": "垂直业务 Agent 深度测评方法论：当系统里有 60+ 专家智能体，如何用分层架构管住质量？",
@@ -9,7 +24,7 @@
     "words": 5300,
     "category": "AI Product",
     "tags": ["Business Agents", "Agent Evals", "VCR Replay", "User Simulator", "Redline Guard"],
-    "featured": true,
+    "featured": false,
     "relatedLab": "compute",
     "excerpt": "单 Skill 测评只是测试“手术刀锋不锋利”，而 60+ 垂直业务专家 Agent 矩阵考核的是一整台高风险外科手术。本文按路由、核算、风控、广告策略与多模态交付五大原型，拆解六维测评框架、4 幅矢量架构图、VCR 回放沙盒与四大实战 YAML 用例模板。",
     "thesis": "垂直业务 Agent 的真正护城河不在模型多新，而在于把昂贵的行业隐性口径、共享影响面与零容忍红线，沉淀为可冻结回放的自动化 Eval 资产库。"

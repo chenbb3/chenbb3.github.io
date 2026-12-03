@@ -87,7 +87,7 @@ window.LatentApp = (function () {
                 '</div>' +
               '</div>' +
               '<div class="hero-metrics">' +
-                '<div><div class="metric-val">0' + posts.length + '</div><div class="metric-label">深度专论 Essays</div></div>' +
+                '<div><div class="metric-val">' + String(posts.length).padStart(2, '0') + '</div><div class="metric-label">深度专论 Essays</div></div>' +
                 '<div><div class="metric-val">' + Math.round(totalWords / 1000) + 'k+</div><div class="metric-label">原创技术字数</div></div>' +
                 '<div><div class="metric-val">03</div><div class="metric-label">交互式 AI 沙盒</div></div>' +
               '</div>' +
