@@ -1,5 +1,20 @@
 [
   {
+    "issue": "08",
+    "slug": "agent-skill-evaluation-playbook",
+    "title": "Agent Skill 测评全指南：从触发精准率、Skill Lift 到盲评基准的工程闭环",
+    "subtitle": "融合 Anthropic skill-creator、SkillsBench 与生产级 CI 回归实践——别让臃肿的 SKILL.md 悄悄拖垮你的 Agent。",
+    "date": "2026-12-03",
+    "readTime": "15 min read",
+    "words": 5100,
+    "category": "AI Product",
+    "tags": ["Agent Skills", "Trigger Evals", "SkillsBench", "Skill Lift", "Pass^k"],
+    "featured": true,
+    "relatedLab": "sampling",
+    "excerpt": "写了 SKILL.md 不等于能力变强：漏触发、误触发与“负迁移”正在成为 Agent 落地的隐形杀手。本文系统拆解行业主流 Skill 测评方法，并以 90+ 业务 Skill 共存仓库中的电商商详查询 Skill 为实战案例，给出五维测评体系、4 幅矢量图与完整 Eval Harness 模板。",
+    "thesis": "评价一个 Agent Skill 的唯一硬标准不是文案看起来多专业，而是它在配对对照实验中能否带来显著、稳定、且超过上下文开销的净增益（Skill Lift）；如果删掉它后 Agent 没有变差，就该立刻删掉它。"
+  },
+  {
     "issue": "07",
     "slug": "reliable-agents-gemini-neon-4",
     "title": "用 Gemini Neon 4 构建可靠 AI Agent：架构、图编排、循环、记忆与评测实战手册",
@@ -9,7 +24,7 @@
     "words": 5200,
     "category": "Agent Systems",
     "tags": ["Gemini Neon 4", "Graph Engineering", "Loop Control", "Guardrails", "Evals"],
-    "featured": true,
+    "featured": false,
     "relatedLab": "compute",
     "excerpt": "译自生产级 Agent 工程实战手册，并配以 7 幅交互主题自适应矢量架构图：涵盖架构选型决策树、Learn/Guard/Review/Score 四层护栏、Fan-out/Fan-in 图编排、有界循环熔断、四层混合记忆生命周期与 CI/CD 确定性门禁。",
     "thesis": "可靠的 AI Agent 绝不是一段巨型 Prompt，而是围绕模型构建的完整软件系统：把模糊推理交给模型，把精确规则、强制时序、权限与护栏彻底交给确定性代码。"
