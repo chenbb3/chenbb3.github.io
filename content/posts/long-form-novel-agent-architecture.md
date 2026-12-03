@@ -1,5 +1,10 @@
-> [!NOTE] 设计基石与阅读指引
-> 本文以 [《用 Gemini Neon 4 构建可靠 AI Agent》](#/post/reliable-agents-gemini-neon-4) 的生产级方法论为蓝本，将其中的 **确定性护栏、图工作流、有界循环、四层混合记忆、独立审稿人、HITL 持久化挂起与自动化评测** 完整落到最具挑战性的长程生成场景——**30 万至百万字级长篇小说创作 Agent 系统**。全文包含 **6 幅矢量架构图、完整 SQLite 圣经库 DDL、4 份生产级核心 Python 模块、4 套角色 Prompt 模板与单书成本账本**，可直接按图施工落地。
+> [!NOTE] 设计基石与工程详设系列导航
+> 本文为 **《长篇小说 Agent 架构与工程详设系列》总纲**，基于 [《用 Gemini Neon 4 构建可靠 AI Agent》](#/post/reliable-agents-gemini-neon-4) 的核心方法论落地百万字长篇小说创作系统。若你是准备直接动手编码的工程师或 Coding Agent，请按顺序阅读以下 **5 篇可直接施工的模块 RFC 详设**：
+> - **[RFC-01 · 世界圣经数据库、版本快照与四层记忆引擎](#/post/novel-spec-01-canon-memory-engine)**（6 表 SQLite DDL、幂等提交、级联回滚与 8K 裁剪）
+> - **[RFC-02 · 卷纲图编排、总编剧规划器与 HITL 状态机](#/post/novel-spec-02-graph-architect-hitl)**（FSM 拓扑、`BriefValidator` 预检与 4 种 `resume` 事件）
+> - **[RFC-03 · 执笔作家、L1 代码门禁与 L2 独立审稿循环](#/post/novel-spec-03-writer-guards-critic-loop)**（上下文物理隔离、反 AI 味引擎与 Best-Draft Selector）
+> - **[RFC-04 · 设定书记官、事实提取与一致性对账引擎](#/post/novel-spec-04-lorekeeper-canon-reconciler)**（原文引证验真、三态冲突裁决与异步向量队列）
+> - **[RFC-05 · 30 章长程评测、埋雷反向测试与 `novelctl` CLI](#/post/novel-spec-05-evals-observability-cli)**（JSONL Trace、20 篇埋雷测试、双盲 A/B 与 CLI 退出码）
 
 ---
 
