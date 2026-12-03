@@ -1,90 +1,169 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="老陈的知识库 — 记录学习，记录生活。一个关于技术、阅读与思考的个人博客。">
-  <title>老陈的知识库</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATENT. — 老陈的 AI 观测站 | Artificial Intelligence Journal & Lab</title>
+  <meta name="description" content="老陈 (chenbb3) 的个人 AI 独立出版物与交互式实验室：深度探讨 Agent 架构、上下文工程、推理时计算、评测体系与端侧智能。" />
+  <meta name="author" content="老陈 (chenbb3)" />
+  <meta property="og:title" content="LATENT. — 老陈的 AI 观测站" />
+  <meta property="og:description" content="探索大模型、Agent 系统与机器智能边界的个人数字期刊与交互实验室。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <!-- 公共样式库 -->
-  <link rel="stylesheet" href="/css/ink-style.css?v=20260725">
+  <!-- Editorial Typography: Instrument Serif + Noto Serif SC + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- marked.js CDN (唯一外部依赖) -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-  <!-- 清除旧 VitePress Service Worker（防止拦截 fetch 请求） -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(regs) {
-        regs.forEach(function(r) { r.unregister(); });
-      });
-    }
-  </script>
-
-  <style>
-    /* 页面加载时的模糊渐显效果 */
-    .hero__title { filter: blur(0); }
-    .js-loading .hero__title { filter: blur(4px); }
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/article.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 
   <script>
-    /* 防止页面闪烁：在 JS 加载前先应用保存的主题 */
-    (function() {
+    // Prevent theme FOUC before first paint
+    (function () {
       try {
-        var state = JSON.parse(localStorage.getItem('blog-theme'));
-        if (state) {
-          var accent = state.accent;
-          if (!accent && state.preset === 'dianqing') accent = '#3b5e7a';
-          else if (!accent && state.preset === 'zhuqing') accent = '#5a825a';
-          else if (!accent) accent = '#be4f4f';
-          document.documentElement.style.setProperty('--color-accent', accent);
-          var dark = state.dark !== null ? state.dark : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var saved = localStorage.getItem('latent-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch(_) {}
+      } catch (e) {}
     })();
   </script>
 </head>
-<body class="js-loading">
+<body>
+  <!-- Subtle archival paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- 主页视图 -->
-  <div id="home-view">
-    <main class="container">
-      <!-- Hero -->
-      <header class="hero">
-        <h1 class="hero__title">老陈的知识库</h1>
-        <p class="hero__subtitle">记录学习，记录生活</p>
-        <div class="hero__divider" aria-hidden="true"></div>
-      </header>
+  <!-- Reading Progress Bar (active in article view) -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
 
-      <!-- 文章列表（JS 动态渲染） -->
-      <nav id="posts-list" aria-label="文章列表"></nav>
-    </main>
+  <!-- Top Editorial Masthead Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#/" class="brand" aria-label="LATENT 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="currentColor"/>
+            <circle cx="20" cy="22" r="5" class="mark-dot"/>
+            <circle cx="44" cy="20" r="4.5" fill="var(--accent)"/>
+            <circle cx="34" cy="44" r="5" class="mark-dot"/>
+            <path d="M20 22L44 20L34 44Z" class="mark-line" stroke-width="2.2"/>
+          </svg>
+        </span>
+        <span class="brand-name">LATENT<span class="brand-dot">.</span></span>
+        <span class="brand-sub">AI JOURNAL</span>
+      </a>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer__nav">
-        <a href="#/about">关于</a>
-        <a href="https://github.com/chenbb3" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#/" class="nav-link" data-route="home">文章 <span class="nav-en">Essays</span></a>
+        <a href="#/lab" class="nav-link" data-route="lab">实验室 <span class="nav-en">Lab</span></a>
+        <a href="#/notes" class="nav-link" data-route="notes">笔记 <span class="nav-en">Notes</span></a>
+        <a href="#/signals" class="nav-link" data-route="signals">信号库 <span class="nav-en">Signals</span></a>
+        <a href="#/about" class="nav-link" data-route="about">关于 <span class="nav-en">About</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="打开全局搜索 (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-trigger-text">检索</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换明暗主题" title="切换纸墨 / 黑曜主题">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="打开菜单" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
-      <p style="margin-top:var(--space-sm)">&copy; 2026 老陈</p>
-    </footer>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#/" class="mobile-nav-link" data-route="home"><span>01</span> 文章 Essays</a>
+      <a href="#/lab" class="mobile-nav-link" data-route="lab"><span>02</span> 实验室 Lab</a>
+      <a href="#/notes" class="mobile-nav-link" data-route="notes"><span>03</span> 笔记 Notes</a>
+      <a href="#/signals" class="mobile-nav-link" data-route="signals"><span>04</span> 信号库 Signals</a>
+      <a href="#/about" class="mobile-nav-link" data-route="about"><span>05</span> 关于 About</a>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Canvas -->
+  <main id="app" class="app-main" tabindex="-1">
+    <div class="loading-shell">
+      <span class="pulse-dot"></span>
+      <span class="mono">INITIALIZING LATENT SPACE...</span>
+    </div>
+  </main>
+
+  <!-- Editorial Colophon Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">LATENT<span class="accent-dot">.</span></div>
+        <p class="footer-desc">
+          一份关于人工智能架构、Agent 系统工程与机器认知边界的个人独立期刊。<br />
+          用第一性原理记录变化，拒绝噪音，保持好奇。
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">DIRECTORY</div>
+        <a href="#/">深度文章 Essays</a>
+        <a href="#/lab">交互实验室 Lab</a>
+        <a href="#/notes">思考碎片 Notes</a>
+        <a href="#/signals">精选信号库 Signals</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">CONNECT</div>
+        <a href="https://github.com/chenbb3" target="_blank" rel="noopener noreferrer">GitHub @chenbb3 ↗</a>
+        <a href="mailto:fzucbb@gmail.com">fzucbb@gmail.com ↗</a>
+        <a href="#/about">关于作者 &amp; Colophon</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="mono">© 2026 LAOCHEN (CHENBB3) · CRAFTED WITH PURE HTML/CSS/JS</span>
+      <span class="mono footer-telemetry">
+        <span class="status-dot"></span>
+        STATIC ZERO-BUILD · PRESS <kbd class="kbd-inline">⌘K</kbd> TO NAVIGATE
+      </span>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Cmd/Ctrl + K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="全局快速检索">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="搜索文章、概念、实验室、或输入命令..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="cmd-esc" id="cmd-close">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </div>
+    </div>
   </div>
 
-  <!-- 文章视图（初始隐藏） -->
-  <article id="article-view" style="display:none"></article>
-
-  <!-- 脚本：按依赖顺序加载 -->
-  <script src="/js/markdown.js?v=2"></script>
-  <script src="/js/theme.js?v=2"></script>
-  <script src="/js/router.js?v=2"></script>
-  <script>
-    /* 入口：初始化所有子系统 */
-    initTheme();
-    initRouter();
-    /* 移除加载状态，触发模糊→清晰的过渡 */
-    document.body.classList.remove('js-loading');
-  </script>
-
+  <!-- Scripts (deferred, clean modular namespace) -->
+  <script src="./js/data.js"></script>
+  <script src="./js/markdown.js"></script>
+  <script src="./js/latent-canvas.js"></script>
+  <script src="./js/labs.js"></script>
+  <script src="./js/command-palette.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
