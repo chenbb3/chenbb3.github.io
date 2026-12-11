@@ -1,5 +1,35 @@
 [
   {
+    "issue": "18",
+    "slug": "novel-agent-knowledge-tiers",
+    "title": "让小说 Agent 记住该记住的：把 Skill 与知识分层搬进长篇小说创作",
+    "subtitle": "18 条小说铁律、5 个可路由写作 Skill、4 张模具卡与 6 道确定性门禁——把「第 15 章写崩」拆成可以检查的工程问题。",
+    "date": "2026-12-11",
+    "readTime": "19 min read",
+    "words": 8300,
+    "category": "Novel Agent RFC",
+    "tags": ["长篇小说", "Agent Skills", "知识分层", "世界圣经", "确定性门禁"],
+    "featured": false,
+    "relatedLab": "attention",
+    "excerpt": "把 DeepSeek Harness 的 Skill 路由与知识分层用到百万字小说：宪法只放每章都要付费的铁律，剧情决定与被否走向进 Agent Note，世界圣经由 canon 生成，穿帮交给门禁、文笔交给盲审。附一次章节会话的完整加载预算。",
+    "thesis": "小说 Agent 的上下文预算应花在这一章需要判断的几件事上；知识分层决定事实住在哪，Skill 路由决定这一章读哪几页，门禁决定哪些错不许靠模型自觉。"
+  },
+  {
+    "issue": "17",
+    "slug": "deepseek-harness-knowledge-tiers",
+    "title": "一个事实只有一个家：DeepSeek Harness 的知识分层宪法",
+    "subtitle": "从 2,120 词的根 AGENTS.md、1,463 篇决策记录到 70 个注册门禁——拆解一套让 Agent 在正确层级读写工程判断的权威体系。",
+    "date": "2026-12-11",
+    "readTime": "19 min read",
+    "words": 8600,
+    "category": "Agent Systems",
+    "tags": ["知识分层", "Agent Notes", "单一事实源", "文档预算", "Agent Harness"],
+    "featured": false,
+    "relatedLab": "attention",
+    "excerpt": "14 行分层表、18 份常驻 AGENTS.md、1,463 篇 Agent Note、985 篇参考与 70 个门禁：本文拆解 DeepSeek Harness 如何用「禁止进入」列、生命周期路径、只减不增的基线与自述盲区的门禁，把「同一句话该写在哪一层」变成可执行的制度。",
+    "thesis": "分层的关键不是分类，而是每层敢写下「禁止进入」；当同一句话只有一个可改的地方，Agent 才不会在过期的那一份上做决定。"
+  },
+  {
     "issue": "16",
     "slug": "deepseek-harness-skills-teardown",
     "title": "拆解 DeepSeek Harness 的 22 个 Agent Skill：把工程判断写成可加载协议",
