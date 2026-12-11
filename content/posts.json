@@ -1,5 +1,20 @@
 [
   {
+    "issue": "16",
+    "slug": "deepseek-harness-skills-teardown",
+    "title": "拆解 DeepSeek Harness 的 22 个 Agent Skill：把工程判断写成可加载协议",
+    "subtitle": "从 6 行的路由桩、1,950 行 SKILL.md 到 44 条技能互链与 1,726 行按需参考——一套让 Agent 在正确时刻想起正确规则的工程体系。",
+    "date": "2026-12-11",
+    "readTime": "20 min read",
+    "words": 9300,
+    "category": "Agent Systems",
+    "tags": ["Agent Skills", "DeepSeek Harness", "Progressive Disclosure", "Skill Routing", "Workflow Engineering"],
+    "featured": true,
+    "relatedLab": "attention",
+    "excerpt": "22 个 Skill、50 个文件、1,950 行正文与 1,110 行脚本；本文拆解 DeepSeek Harness 如何用 frontmatter 路由、渐进式披露、单一事实源、确定性门禁与记忆归档，把代码评审、文档写作、发布检查与长任务维护变成 Agent 可按需加载的工作协议。",
+    "thesis": "Skill 的价值不在把知识写全，而在用极短的路由描述把 Agent 引向唯一正确的事实源，再用确定性门禁兜住模型判断的随机性。"
+  },
+  {
     "issue": "15",
     "slug": "novel-spec-05-evals-observability-cli",
     "title": "长篇小说 Agent 详设（五）：30 章长程评测引擎、埋雷反向测试与可观测性 CLI 平台 RFC",
