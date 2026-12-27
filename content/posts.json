@@ -1,5 +1,113 @@
 [
   {
+    "issue": "23",
+    "slug": "vercel-ui-sdk-05-agent-ready-custom-component",
+    "title": "Vercel Labs UI SDK 解析（五）：为 Agent 而建的 UI——snapshot/act/query、官方 Benchmark 与从零写一个组件",
+    "subtitle": "Agent 桥如何让机器不截图直接操作页面，2 次调用对 17 次浏览器调用的账，以及拼一个自定义 primitive 的完整工单。",
+    "date": "2026-12-27",
+    "readTime": "14 min read",
+    "words": 4200,
+    "category": "Frontend Engineering",
+    "tags": [
+      "vercel-labs/ui",
+      "UI SDK",
+      "Agent Bridge",
+      "snapshot/act",
+      "Custom Primitive"
+    ],
+    "featured": false,
+    "relatedLab": "agent",
+    "excerpt": "系列收官：@ui-sdk/core/agent 的桥通过 api 而非截图驱动页面，confirm 与 secret 标记构成安全边界；官方 benchmark 证明省钱的是桥不是组件库；最后给出写规格、拼 primitive、验模式三段工单。",
+    "thesis": "Agent 操作界面的成本从截图试错变为结构化调用，前提是无障碍命名与状态回调被当作一等工程纪律来做。"
+  },
+  {
+    "issue": "22",
+    "slug": "vercel-ui-sdk-04-shared-engines-a11y-testing",
+    "title": "Vercel Labs UI SDK 解析（四）：共享引擎与无障碍测试矩阵——一个 listbox 供养五个组件，一次实现锁六框架",
+    "subtitle": "Lists、Roving Focus、Popups 三个引擎的职责边界，checkPattern 如何比 APG 更严，以及 384 个 Playwright 规格的五维矩阵。",
+    "date": "2026-12-27",
+    "readTime": "14 min read",
+    "words": 4100,
+    "category": "Frontend Engineering",
+    "tags": [
+      "vercel-labs/ui",
+      "UI SDK",
+      "Listbox Engine",
+      "Popup Layer",
+      "checkPattern",
+      "A11y Testing"
+    ],
+    "featured": false,
+    "relatedLab": "attention",
+    "excerpt": "行为只有一份实现，是结构要求不是口号：listbox 引擎、roving focus 与 popup 层分别供养五到九个组件，@ui-sdk/core/testing 按 APG 模式验角色与按键，384 个规格乘以六框架 project 构成回归网。",
+    "thesis": "把最易漏的十件事写成浮层地基的默认，行为正确性才从个人自觉变成可执行门禁。"
+  },
+  {
+    "issue": "21",
+    "slug": "vercel-ui-sdk-03-six-frameworks-adapters",
+    "title": "Vercel Labs UI SDK 解析（三）：一套契约六种渲染——createParts、render 与零 Provider 架构",
+    "subtitle": "同一 primitive 定义如何穿过 React、Vue、Svelte、Solid、Web Components、Angular，SSR 与 RTL 如何零成本实现。",
+    "date": "2026-12-27",
+    "readTime": "13 min read",
+    "words": 4000,
+    "category": "Frontend Engineering",
+    "tags": [
+      "vercel-labs/ui",
+      "UI SDK",
+      "createParts",
+      "SSR",
+      "RTL",
+      "Web Components"
+    ],
+    "featured": false,
+    "relatedLab": "compute",
+    "excerpt": "每框架一张两千字节的薄文件背后，是通用渲染引擎的六种方言：Vue 的 emit 补 update、Svelte 的 bindable getter、Angular 的指令配对、Web 的属性反射协议，以及 render 不用 as 的统一铁律。",
+    "thesis": "跨框架一致不是写六遍相同代码，而是消化六种平台各自不同的失败模式，再用同一规格锁住。"
+  },
+  {
+    "issue": "20",
+    "slug": "vercel-ui-sdk-02-primitive-kernel",
+    "title": "Vercel Labs UI SDK 解析（二）：definePrimitive 内核解剖——slots、store、reason 与受控状态机",
+    "subtitle": "一个组件的全部定义为何只是普通对象：options schema、live 与 commits 状态分层、角色契约与 reason 词表。",
+    "date": "2026-12-27",
+    "readTime": "13 min read",
+    "words": 4000,
+    "category": "Frontend Engineering",
+    "tags": [
+      "vercel-labs/ui",
+      "UI SDK",
+      "definePrimitive",
+      "Slots",
+      "Reason Vocabulary",
+      "Controller"
+    ],
+    "featured": false,
+    "relatedLab": "attention",
+    "excerpt": "拆 kernel/primitive.ts 与 tabs 真实组件：schema 为何运行时存在，role 声明如何让类型系统强制无障碍契约，reason 与 source 如何让每次变化可审计。",
+    "thesis": "用纯数据定义行为，文档、校验与摇树消费同一份数据，性能成为声明而非玄学。"
+  },
+  {
+    "issue": "19",
+    "slug": "vercel-ui-sdk-01-behaviors-not-components",
+    "title": "Vercel Labs UI SDK 解析（一）：一个不做组件的 UI 库——行为层、六框架与 Agent 原生设计总纲",
+    "subtitle": "vercel-labs/ui 不是新组件库而是组件库底下那层：52 个组件、六框架一契约、零运行时依赖，为何还要给 Agent 再设一层。",
+    "date": "2026-12-27",
+    "readTime": "12 min read",
+    "words": 3800,
+    "category": "Frontend Engineering",
+    "tags": [
+      "vercel-labs/ui",
+      "UI SDK",
+      "Behaviors",
+      "Headless UI",
+      "Vercel Labs"
+    ],
+    "featured": true,
+    "relatedLab": "attention",
+    "excerpt": "系列总纲：Radix 交付答案，UI SDK 交付母亲；三层模型与两个侧翼、仓库地图与体积预算、Beta 边界与学习成本，及全系列阅读路线。",
+    "thesis": "熟悉的组件早已做烂，真正缺的是让任意新界面共享同一套行为正确性的母版层。"
+  },
+  {
     "issue": "18",
     "slug": "novel-agent-knowledge-tiers",
     "title": "让小说 Agent 记住该记住的：把 Skill 与知识分层搬进长篇小说创作",
@@ -8,7 +116,13 @@
     "readTime": "19 min read",
     "words": 8300,
     "category": "Novel Agent RFC",
-    "tags": ["长篇小说", "Agent Skills", "知识分层", "世界圣经", "确定性门禁"],
+    "tags": [
+      "长篇小说",
+      "Agent Skills",
+      "知识分层",
+      "世界圣经",
+      "确定性门禁"
+    ],
     "featured": false,
     "relatedLab": "attention",
     "excerpt": "把 DeepSeek Harness 的 Skill 路由与知识分层用到百万字小说：宪法只放每章都要付费的铁律，剧情决定与被否走向进 Agent Note，世界圣经由 canon 生成，穿帮交给门禁、文笔交给盲审。附一次章节会话的完整加载预算。",
@@ -23,7 +137,13 @@
     "readTime": "19 min read",
     "words": 8600,
     "category": "Agent Systems",
-    "tags": ["知识分层", "Agent Notes", "单一事实源", "文档预算", "Agent Harness"],
+    "tags": [
+      "知识分层",
+      "Agent Notes",
+      "单一事实源",
+      "文档预算",
+      "Agent Harness"
+    ],
     "featured": false,
     "relatedLab": "attention",
     "excerpt": "14 行分层表、18 份常驻 AGENTS.md、1,463 篇 Agent Note、985 篇参考与 70 个门禁：本文拆解 DeepSeek Harness 如何用「禁止进入」列、生命周期路径、只减不增的基线与自述盲区的门禁，把「同一句话该写在哪一层」变成可执行的制度。",
@@ -38,7 +158,13 @@
     "readTime": "20 min read",
     "words": 9300,
     "category": "Agent Systems",
-    "tags": ["Agent Skills", "DeepSeek Harness", "Progressive Disclosure", "Skill Routing", "Workflow Engineering"],
+    "tags": [
+      "Agent Skills",
+      "DeepSeek Harness",
+      "Progressive Disclosure",
+      "Skill Routing",
+      "Workflow Engineering"
+    ],
     "featured": true,
     "relatedLab": "attention",
     "excerpt": "22 个 Skill、50 个文件、1,950 行正文与 1,110 行脚本；本文拆解 DeepSeek Harness 如何用 frontmatter 路由、渐进式披露、单一事实源、确定性门禁与记忆归档，把代码评审、文档写作、发布检查与长任务维护变成 Agent 可按需加载的工作协议。",
@@ -53,7 +179,13 @@
     "readTime": "10 min read",
     "words": 3100,
     "category": "Novel Agent RFC",
-    "tags": ["RFC-05", "Observability", "Poisoned Evals", "Blind A/B", "CLI"],
+    "tags": [
+      "RFC-05",
+      "Observability",
+      "Poisoned Evals",
+      "Blind A/B",
+      "CLI"
+    ],
     "featured": false,
     "relatedLab": "sampling",
     "excerpt": "系列终篇工程详设：定义 12 类 Trace 事件、成本与 AI 味台账、100% 埋雷拦截门禁、30 章无人值守压测指标，以及面向 Coding Agent 的五里程碑实施顺序。",
@@ -68,7 +200,13 @@
     "readTime": "10 min read",
     "words": 3000,
     "category": "Novel Agent RFC",
-    "tags": ["RFC-04", "Lorekeeper", "Reconciler", "Evidence Quote", "Async Queue"],
+    "tags": [
+      "RFC-04",
+      "Lorekeeper",
+      "Reconciler",
+      "Evidence Quote",
+      "Async Queue"
+    ],
     "featured": false,
     "relatedLab": "attention",
     "excerpt": "绝不让 LLM 提取的设定变更直接覆盖数据库：通过原文归一化子串匹配剔除幻觉补丁、拦截非计划死亡冲突，并用 SQLite 任务队列异步维护风格向量库。",
@@ -83,7 +221,13 @@
     "readTime": "11 min read",
     "words": 3300,
     "category": "Novel Agent RFC",
-    "tags": ["RFC-03", "Anti-Slop", "Independent Critic", "Bounded Loop", "Best-Draft"],
+    "tags": [
+      "RFC-03",
+      "Anti-Slop",
+      "Independent Critic",
+      "Bounded Loop",
+      "Best-Draft"
+    ],
     "featured": false,
     "relatedLab": "sampling",
     "excerpt": "彻底解决同上下文自写自夸与 AI 味套话：详细给出 Writer 与 Critic 隔离契约、5 项 L1 错误码与定点修复提示、局部精修路由及历轮最佳草稿保留算法。",
@@ -98,7 +242,13 @@
     "readTime": "11 min read",
     "words": 3200,
     "category": "Novel Agent RFC",
-    "tags": ["RFC-02", "Graph FSM", "Architect", "BriefValidator", "HITL"],
+    "tags": [
+      "RFC-02",
+      "Graph FSM",
+      "Architect",
+      "BriefValidator",
+      "HITL"
+    ],
     "featured": false,
     "relatedLab": "compute",
     "excerpt": "绝不用 Prompt 假装等待人类审批：完整定义卷级与章级状态图迁移、动笔前拦截死人/时间倒流/超期伏笔的预检代码，以及 APPROVE/EDIT/REJECT/TAKEOVER 四路唤醒逻辑。",
@@ -113,7 +263,13 @@
     "readTime": "13 min read",
     "words": 4100,
     "category": "Novel Agent RFC",
-    "tags": ["RFC-01", "SQLite WAL", "CanonStore", "Rollback", "ContextPacker"],
+    "tags": [
+      "RFC-01",
+      "SQLite WAL",
+      "CanonStore",
+      "Rollback",
+      "ContextPacker"
+    ],
     "featured": false,
     "relatedLab": "attention",
     "excerpt": "长篇小说 Agent 的数据地基：给出完整 6 表建表 SQL、防死人复活与物品守恒的事务实现、支持任意章节级联回滚的快照机制，以及 P0–P3 优先级 8K 上下文装填算法。",
@@ -128,7 +284,13 @@
     "readTime": "22 min read",
     "words": 8600,
     "category": "Agent Systems",
-    "tags": ["Novel Agent", "Graph Workflow", "Story Bible", "Bounded Loop", "Anti-Slop Evals"],
+    "tags": [
+      "Novel Agent",
+      "Graph Workflow",
+      "Story Bible",
+      "Bounded Loop",
+      "Anti-Slop Evals"
+    ],
     "featured": true,
     "relatedLab": "sampling",
     "excerpt": "为什么 99% 的 AI 小说 Agent 在第 15 章写崩？本文给出一套可直接按图施工的工程蓝图：SQLite 世界圣经建表 DDL、8K Token 并发装填器、防诈尸/反 AI 味 Python 代码门禁、独立毒舌审稿循环、章节级联回滚时光机与百章算力账本。",
@@ -143,7 +305,13 @@
     "readTime": "16 min read",
     "words": 5300,
     "category": "AI Product",
-    "tags": ["Business Agents", "Agent Evals", "VCR Replay", "User Simulator", "Redline Guard"],
+    "tags": [
+      "Business Agents",
+      "Agent Evals",
+      "VCR Replay",
+      "User Simulator",
+      "Redline Guard"
+    ],
     "featured": false,
     "relatedLab": "compute",
     "excerpt": "单 Skill 测评只是测试“手术刀锋不锋利”，而 60+ 垂直业务专家 Agent 矩阵考核的是一整台高风险外科手术。本文按路由、核算、风控、广告策略与多模态交付五大原型，拆解六维测评框架、4 幅矢量架构图、VCR 回放沙盒与四大实战 YAML 用例模板。",
@@ -158,7 +326,13 @@
     "readTime": "15 min read",
     "words": 5100,
     "category": "AI Product",
-    "tags": ["Agent Skills", "Trigger Evals", "SkillsBench", "Skill Lift", "Pass^k"],
+    "tags": [
+      "Agent Skills",
+      "Trigger Evals",
+      "SkillsBench",
+      "Skill Lift",
+      "Pass^k"
+    ],
     "featured": false,
     "relatedLab": "sampling",
     "excerpt": "写了 SKILL.md 不等于能力变强：漏触发、误触发与“负迁移”正在成为 Agent 落地的隐形杀手。本文系统拆解行业主流 Skill 测评方法，并以 90+ 业务 Skill 共存仓库中的电商商详查询 Skill 为实战案例，给出五维测评体系、4 幅矢量图与完整 Eval Harness 模板。",
@@ -173,7 +347,13 @@
     "readTime": "16 min read",
     "words": 5200,
     "category": "Agent Systems",
-    "tags": ["Gemini Neon 4", "Graph Engineering", "Loop Control", "Guardrails", "Evals"],
+    "tags": [
+      "Gemini Neon 4",
+      "Graph Engineering",
+      "Loop Control",
+      "Guardrails",
+      "Evals"
+    ],
     "featured": false,
     "relatedLab": "compute",
     "excerpt": "译自生产级 Agent 工程实战手册，并配以 7 幅交互主题自适应矢量架构图：涵盖架构选型决策树、Learn/Guard/Review/Score 四层护栏、Fan-out/Fan-in 图编排、有界循环熔断、四层混合记忆生命周期与 CI/CD 确定性门禁。",
@@ -188,7 +368,12 @@
     "readTime": "11 min read",
     "words": 3400,
     "category": "Agent Systems",
-    "tags": ["Context Engineering", "KV-Cache", "Agent Memory", "Architecture"],
+    "tags": [
+      "Context Engineering",
+      "KV-Cache",
+      "Agent Memory",
+      "Architecture"
+    ],
     "featured": false,
     "relatedLab": "attention",
     "excerpt": "当上下文长度突破百万 Token，为什么塞入更多信息反而让 Agent 变笨？本文从注意力稀释、Context Rot 与 KV-Cache 经济学出发，提出写入、筛选、压缩、隔离四大上下文内存管理原则。",
@@ -203,7 +388,12 @@
     "readTime": "12 min read",
     "words": 3600,
     "category": "Reasoning & RL",
-    "tags": ["Test-Time Compute", "RLVR", "Reasoning", "Scaling Laws"],
+    "tags": [
+      "Test-Time Compute",
+      "RLVR",
+      "Reasoning",
+      "Scaling Laws"
+    ],
     "featured": false,
     "relatedLab": "compute",
     "excerpt": "从 System 1 到 System 2，拆解可验证强化学习（RLVR）为何能在没有海量人类标注的情况下催生反思与回溯能力，以及工程中如何规避推理模型的“过度思考税”。",
@@ -218,7 +408,12 @@
     "readTime": "10 min read",
     "words": 3100,
     "category": "Engineering",
-    "tags": ["Coding Agent", "ACI", "Tool Use", "Harness"],
+    "tags": [
+      "Coding Agent",
+      "ACI",
+      "Tool Use",
+      "Harness"
+    ],
     "featured": false,
     "relatedLab": "sampling",
     "excerpt": "为什么 6 个锋利的原子工具能吊打 60 个粗糙的 MCP 包装器？深入剖析 Agent-Computer Interface 设计、增量 Diff 编辑策略、以及测试驱动的自我修复闭环。",
@@ -233,7 +428,12 @@
     "readTime": "10 min read",
     "words": 2900,
     "category": "Foundations",
-    "tags": ["Information Theory", "Transformer", "World Models", "Mechanistic"],
+    "tags": [
+      "Information Theory",
+      "Transformer",
+      "World Models",
+      "Mechanistic"
+    ],
     "featured": false,
     "relatedLab": "attention",
     "excerpt": "为什么一个只学“文字接龙”的神经网络能学会写代码、推因果甚至模拟物理直觉？从交叉熵损失、软联想记忆（Self-Attention）与归纳头（Induction Heads）重新审视大模型本质。",
@@ -248,7 +448,12 @@
     "readTime": "11 min read",
     "words": 3200,
     "category": "AI Product",
-    "tags": ["Evals", "LLM-as-a-Judge", "Observability", "Quality"],
+    "tags": [
+      "Evals",
+      "LLM-as-a-Judge",
+      "Observability",
+      "Quality"
+    ],
     "featured": false,
     "relatedLab": "sampling",
     "excerpt": "改了一句 Prompt，新 Case 通过了，旧 Case 却悄悄退化——如何跳出“凭感觉调参”的炼丹死循环？系统梳理错误分析、黄金样本集、裁判模型偏差校正与 CI 回归门禁。",
@@ -263,7 +468,12 @@
     "readTime": "9 min read",
     "words": 2700,
     "category": "Systems & Edge",
-    "tags": ["Quantization", "Model Routing", "Speculative Decoding", "Local AI"],
+    "tags": [
+      "Quantization",
+      "Model Routing",
+      "Speculative Decoding",
+      "Local AI"
+    ],
     "featured": false,
     "relatedLab": "compute",
     "excerpt": "剖析 4-bit 量化、投机解码（Speculative Decoding）与置信度级联路由的工程实践，构建兼具数据隐私、亚秒级延迟与低成本的混合智能系统。",
